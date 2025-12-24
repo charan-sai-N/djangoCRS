@@ -1,0 +1,20 @@
+from django.shortcuts import render
+from django.http import HttpResponse,JsonResponse
+import json
+from django.views.decorators.csrf import csrf_exempt
+from app.models import CourseRegistration
+
+# Create your views here.
+def register(request):
+    try:
+        if request.method == 'POST':
+            data = json.loads(request.body)
+
+            register.objects.create(name=data.get("name"),email=data.get("email"),course=data.get("course"),phone=data.get("phone"))
+
+            return JsonResponse({"status": "success","message": "Registration successful"},status=201)
+     
+        return JsonResponse({"status": "unsuccessful","message": "somethong went wrong"},status=405)
+    
+    except Exception as e:
+        return JsonResponse({"statuscode":500,"message":str()})
